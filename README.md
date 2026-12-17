@@ -1,288 +1,106 @@
-# 🛍️ React Native E-Commerce App
+# SaleMart
 
-A modern, full-featured e-commerce mobile application built with React Native, Expo, and Firebase. This app provides a complete shopping experience with user authentication, product browsing, wishlist management, and order tracking.
+SaleMart is a React Native e-commerce mobile app built with Expo and Firebase (Authentication, Firestore and Storage) for browsing products, managing a wishlist and cart, and placing orders on iOS and Android.
 
-## ✨ Features
+## Overview
 
-### 🔐 Authentication
-- **User Registration & Login**: Secure authentication with Firebase Auth
-- **Email/Password Authentication**: Traditional login system
-- **Persistent Sessions**: Users stay logged in between app launches
-- **User Profiles**: Personal information management
+SaleMart is an Expo-managed React Native shopping app. Users sign up or log in with email and password, browse and search a product catalog stored in Firestore, view product details, keep a wishlist, manage delivery addresses, check out and review their orders. All persistence goes through three service classes that wrap the Firebase JS SDK.
 
-### 🛒 Shopping Experience
-- **Product Catalog**: Browse products by category
-- **Search & Filter**: Find products quickly with search and category filters
-- **Product Details**: Detailed product information with images, reviews, and specifications
-- **Wishlist Management**: Save favorite products for later
-- **Shopping Cart**: Add items to cart and manage quantities
-- **Order Management**: Track order status and history
+## Features
 
-### 🎨 User Interface
-- **Modern Design**: Beautiful gradient backgrounds and smooth animations
-- **Responsive Layout**: Optimized for different screen sizes
-- **Intuitive Navigation**: Easy-to-use tab and stack navigation
-- **Loading States**: Proper loading indicators and error handling
+- Email/password registration, login, logout and password reset with Firebase Authentication, with sessions persisted via AsyncStorage
+- User profile stored in Firestore and editable from the profile screen
+- Product catalog loaded from Firestore, with category browsing and product search
+- Product detail screen
+- Wishlist stored per user in Firestore
+- Shopping cart screen (cart state is held on the client, not persisted to Firebase)
+- Checkout that creates an order document, plus an order history screen
+- Saved delivery addresses (list, add, update, delete)
+- Notifications and Help & Support screens
+- Image upload helpers for product and profile images using Firebase Storage
+- Real-time Firestore subscriptions for products and user orders
+- A seed script that loads sample products into Firestore
 
-### 🔥 Firebase Integration
-- **Real-time Database**: Firestore for data persistence
-- **Authentication**: Firebase Auth for user management
-- **Storage**: Firebase Storage for image uploads
-- **Analytics**: Firebase Analytics for user behavior tracking
+## Screenshots
 
-## 📱 Screenshots
+![SaleMart screenshot 1](assets/image1.png)
+![SaleMart screenshot 2](assets/image2.png)
+![SaleMart screenshot 3](assets/image3.png)
+![SaleMart screenshot 4](assets/image4.png)
+![SaleMart screenshot 5](assets/image5.png)
 
-### App Screenshots
-![image](assets/image1.png)
+## Tech stack
 
-![image](assets/image2.png)
+- React Native 0.72 and React 18
+- Expo SDK 49
+- React Navigation (stack and bottom tabs)
+- Firebase JS SDK 9 (Auth, Firestore, Storage, Analytics)
+- AsyncStorage, expo-image-picker, expo-linear-gradient, react-native-reanimated, react-native-gesture-handler
 
-![image](assets/image3.png)
-
-![image](assets/image4.png)
-
-![image](assets/image5.png)
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (v14 or higher)
-- npm or yarn
-- Expo CLI
-- Firebase account
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd react-native-ecommerce-app
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Firebase Setup**
-   - Create a new Firebase project at [Firebase Console](https://console.firebase.google.com/)
-   - Enable Authentication (Email/Password)
-   - Create a Firestore database
-   - Enable Storage
-   - Copy your Firebase config to `src/config/firebase.js`
-
-4. **Configure Firebase**
-   - Update the Firebase configuration in `src/config/firebase.js` with your project details
-   - Set up Firestore security rules (see `FIREBASE_SETUP.md`)
-   - Configure Storage rules
-
-5. **Seed Sample Data**
-   ```bash
-   # Create scripts directory if it doesn't exist
-   mkdir -p scripts
-   # Run the seed script to add sample products
-   node scripts/seedProducts.js
-   ```
-
-6. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-7. **Run on device/simulator**
-   ```bash
-   # For iOS
-   npm run ios
-   
-   # For Android
-   npm run android
-   
-   # For web
-   npm run web
-   ```
-
-## 🏗️ Project Structure
+## Project structure
 
 ```
-├── App.js                          # Main app component
-├── app.json                        # Expo configuration
-├── package.json                    # Dependencies and scripts
-├── babel.config.js                 # Babel configuration
-├── src/
-│   ├── components/                 # Reusable UI components
-│   │   ├── CategoryCard.js
-│   │   ├── CustomButton.js
-│   │   ├── CustomInput.js
-│   │   ├── LoadingScreen.js
-│   │   └── ProductCard.js
-│   ├── config/                     # Configuration files
-│   │   └── firebase.js            # Firebase configuration
-│   ├── context/                    # React Context providers
-│   │   └── AuthContext.js         # Authentication context
-│   ├── data/                       # Static data (if any)
-│   │   └── products.js
-│   ├── screens/                    # App screens
-│   │   ├── AddAddress.js
-│   │   ├── AddressesScreen.js
-│   │   ├── CartScreen.js
-│   │   ├── CategoriesScreen.js
-│   │   ├── CheckoutScreen.js
-│   │   ├── HelpSupportScreen.js
-│   │   ├── HomeScreen.js
-│   │   ├── LoginScreen.js
-│   │   ├── NotificationScreen.js
-│   │   ├── OrdersScreen.js
-│   │   ├── ProductDetailScreen.js
-│   │   ├── ProfileScreen.js
-│   │   ├── SignupScreen.js
-│   │   ├── WelcomeScreen.js
-│   │   └── WishlistScreen.js
-│   └── services/                   # API and service functions
-│       ├── authService.js         # Authentication services
-│       ├── databaseService.js     # Firestore operations
-│       └── storageService.js      # Firebase Storage operations
-├── scripts/
-│   └── seedProducts.js            # Database seeding script
-├── assets/                         # Static assets
-│   ├── icon.png                   # App icon
-│   ├── splash.png                 # Splash screen
-│   ├── adaptive-icon.png          # Android adaptive icon
-│   ├── favicon.png                # Web favicon
-│   ├── image1.png                 # Login screen screenshot
-│   ├── image2.png                 # Home screen screenshot
-│   ├── image3.png                 # Product details screenshot
-│   ├── image4.png                 # Shopping cart screenshot
-│   ├── image5.png                 # User profile screenshot
-│   └── image6.png                 # Wishlist screenshot
-├── README.md                       # This file
-└── FIREBASE_SETUP.md              # Firebase setup guide
+App.js                 App root: auth-aware stack and bottom-tab navigation
+app.json               Expo configuration
+assets/                Icons, splash screen and screenshots
+scripts/               seedProducts.js, loads sample products into Firestore
+src/
+  components/          Reusable UI (ProductCard, CategoryCard, CustomButton, CustomInput, LoadingScreen)
+  config/              firebase.js, Firebase app, auth, Firestore, storage and analytics setup
+  context/             AuthContext, current user and profile state
+  data/                Static product data
+  screens/             Welcome, Login, Signup, Home, Categories, Cart, Profile, ProductDetail,
+                       Checkout, Orders, Wishlist, Addresses, AddAddress, Notifications, HelpSupport
+  services/            authService, databaseService (Firestore) and storageService (Storage)
 ```
 
-## 🔧 Configuration
+## Prerequisites
 
-### Firebase Configuration
+- Node.js and npm
+- Expo Go on a device, or an iOS simulator / Android emulator
+- A Firebase project with Email/Password authentication, Firestore and Storage enabled
 
-Update your Firebase configuration in `src/config/firebase.js`:
-
-```javascript
-const firebaseConfig = {
-  apiKey: "your-api-key",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "your-sender-id",
-  appId: "your-app-id",
-  measurementId: "your-measurement-id"
-};
-```
-
-### Environment Variables
-
-For production, consider using environment variables for sensitive configuration:
+## Setup and installation
 
 ```bash
-# .env
-FIREBASE_API_KEY=your-api-key
-FIREBASE_PROJECT_ID=your-project-id
+git clone https://github.com/mudassirabbas444/SaleMart.git
+cd SaleMart
+npm install
 ```
 
-## 📚 API Reference
+Firebase is configured directly in `src/config/firebase.js` rather than through environment variables. Replace the `firebaseConfig` object with the values of your own Firebase web app.
 
-### Authentication Service
+| Field in `firebaseConfig` | Purpose |
+| --- | --- |
+| `apiKey` | Firebase web API key |
+| `authDomain` | Auth domain of the Firebase project |
+| `projectId` | Firebase project ID |
+| `storageBucket` | Cloud Storage bucket |
+| `messagingSenderId` | Cloud Messaging sender ID |
+| `appId` | Firebase web app ID |
+| `measurementId` | Analytics measurement ID |
 
-```javascript
-import AuthService from '../services/authService';
+`scripts/seedProducts.js` contains its own copy of the same config object; update it as well before seeding.
 
-// Sign up
-await AuthService.signUp(email, password, userData);
+The app reads and writes these Firestore collections: `products`, `orders`, `addresses` and `wishlist`, plus a user profile document per user.
 
-// Sign in
-await AuthService.signIn(email, password);
+Optionally seed sample products (the script uses ES module `import` syntax, so run it in a Node setup that supports ES modules):
 
-// Sign out
-await AuthService.signOut();
-
-// Reset password
-await AuthService.resetPassword(email);
+```bash
+node scripts/seedProducts.js
 ```
 
-### Database Service
+## Running locally
 
-```javascript
-import DatabaseService from '../services/databaseService';
-
-// Get products
-const products = await DatabaseService.getProducts();
-
-// Get products by category
-const products = await DatabaseService.getProductsByCategory('Electronics');
-
-// Search products
-const products = await DatabaseService.searchProducts('headphones');
-
-// Create order
-await DatabaseService.createOrder(orderData);
-
-// Get user orders
-const orders = await DatabaseService.getOrdersByUser(userId);
+```bash
+npm start
+npm run android
+npm run ios
+npm run web
 ```
 
-### Storage Service
+`npm start` opens the Expo dev server; scan the QR code with Expo Go. The other scripts start Expo targeting a specific platform.
 
-```javascript
-import StorageService from '../services/storageService';
+## Build and deploy
 
-// Upload image
-const result = await StorageService.uploadImage(uri, path, fileName);
-
-// Upload product image
-const result = await StorageService.uploadProductImage(uri, productId);
-
-// Upload profile image
-const result = await StorageService.uploadProfileImage(uri, userId);
-```
-
-## 🎯 Usage Examples
-
-### Using Authentication Context
-
-```javascript
-import { useAuth } from '../context/AuthContext';
-
-const MyComponent = () => {
-  const { user, userProfile, signIn, signOut, isAuthenticated } = useAuth();
-
-  const handleLogin = async () => {
-    try {
-      await signIn(email, password);
-    } catch (error) {
-      console.error('Login failed:', error);
-    }
-  };
-
-  return (
-    <View>
-      {isAuthenticated ? (
-        <Text>Welcome, {userProfile?.fullName}!</Text>
-      ) : (
-        <Text>Please log in</Text>
-      )}
-    </View>
-  );
-};
-```
-
-### Real-time Data Subscription
-
-```javascript
-import DatabaseService from '../services/databaseService';
-
-useEffect(() => {
-  const unsubscribe = DatabaseService.subscribeToProducts((products) => {
-    setProducts(products);
-  });
-
-  return () => unsubscribe();
-}, []);
-
+No EAS or other build configuration is included. `app.json` holds the Expo app configuration (icon, splash screen, adaptive icon).
